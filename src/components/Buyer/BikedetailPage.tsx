@@ -913,7 +913,7 @@ export default function BikedetailPage() {
                     cursor: 'pointer',
                     transition: 'background .15s',
                   }}
-                  onClick={() => alert(`Email: ${seller.email}`)}
+                  onClick={() => navigate(`/chat/${bike?.sellerId}?bikeId=${bike?.id}`)}
                 >
                   <MessageSquare size={15} /> Liên hệ người bán
                 </button>

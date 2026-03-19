@@ -1,16 +1,17 @@
+import { Bike, LogOut } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Bike, LogOut } from "lucide-react";
-import { listBikesAPI, requestInspectionAPI, listInspectionsAPI, getInspectionDetailAPI, getWalletAPI } from "../../services/Seller/sellerService";
-import PostsTab from "./PostsTab";
-import InspectionTab from "./InspectionTab";
-import CreateBikeTab from "./CreateBikeTab";
-import WalletTab from "./WalletTab";
-import SellerOrdersTab from "./SellerOrdersTab";
-import SellerDisputesTab from "./SellerDisputesTab";
+import { getInspectionDetailAPI, getWalletAPI, listBikesAPI, listInspectionsAPI, requestInspectionAPI } from "../../services/Seller/sellerService";
 import BikeDetailModal from "./BikeDetailModal";
+import CreateBikeTab from "./CreateBikeTab";
+import FloatingChatWidget from "./FloatingChatWidget";
 import InspectionReportModal from "./InspectionReportModal";
+import InspectionTab from "./InspectionTab";
+import PostsTab from "./PostsTab";
 import RequestInspectionModal from "./RequestInspectionModal";
+import SellerDisputesTab from "./SellerDisputesTab";
+import SellerOrdersTab from "./SellerOrdersTab";
+import WalletTab from "./WalletTab";
 
 type BikeBrowseItem = {
     id: number;
@@ -393,6 +394,9 @@ export default function SellerPage() {
                     setRequestBike(null);
                 }}
             />
+
+            {/* Floating chat widget */}
+            <FloatingChatWidget />
         </div>
     );
 }

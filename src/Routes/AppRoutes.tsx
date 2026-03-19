@@ -20,6 +20,7 @@ import ManagerTransactions from '../components/Admin/Manager/ManagerTransactions
 import ManagerUsers from '../components/Admin/Manager/ManagerUsers';
 import BikedetailPage from '../components/Buyer/BikedetailPage';
 import BuyerPage from '../components/Buyer/BuyerPage';
+import ChatPage from '../components/Buyer/ChatPage';
 import DisputeDetailPage from '../components/Buyer/DisputeDetailPage';
 import OrderDetailPage from '../components/Buyer/OrderDetailPage';
 import OrderReviewPage from '../components/Buyer/OrderReviewPage';
@@ -97,6 +98,8 @@ export default function AppRoutes({ user, onLogout }: AppRoutesProps) {
       {/* Profile – chỉ BUYER và SELLER */}
       <Route element={<PrivateRoute roles={['BUYER', 'SELLER']} />}>
         <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/chat" element={<ChatPage />} />
+        <Route path="/chat/:recipientId" element={<ChatPage />} />
       </Route>
 
       {/* Order detail - new route + backward-compatible alias */}
